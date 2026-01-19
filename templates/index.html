@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EmailBot - AI Email Assistant</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <h1>📧 EmailBot</h1>
+        <p class="subtitle">AI-Powered Email Assistant with Memory</p>
+      </header>
+
+      <!-- Main Content -->
+      <div class="content">
+        <!-- Input Section -->
+        <div class="card" id="inputSection">
+          <h2>✍️ Compose Email</h2>
+          <form id="emailForm">
+            <div class="form-group">
+              <label for="recipient">Recipient Name/Title:</label>
+              <input
+                type="text"
+                id="recipient"
+                name="recipient"
+                placeholder="e.g., Sir"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject:</label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="e.g., Request for Sick Leave"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="context">Context/Details:</label>
+              <textarea
+                id="context"
+                name="context"
+                rows="4"
+                placeholder="e.g., I want Sick Leave due to high fever ."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="attachments">📎 Attachments (Optional):</label>
+              <input
+                type="file"
+                id="attachments"
+                name="attachments"
+                multiple
+                accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,.gif,.zip,.csv,.xlsx,.xls"
+              />
+              <small class="form-hint"
+                >Max 25MB per file. Supported: PDF, DOC, DOCX, TXT, Images, ZIP,
+                Excel</small
+              >
+              <div id="attachmentList" class="attachment-list"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="generateBtn">
+              🚀 Generate Email
+            </button>
+          </form>
+        </div>
+
+        <!-- Email Preview Section (Hidden Initially) -->
+        <div class="card" id="previewSection" style="display: none">
+          <div class="card-header">
+            <h2>📨 Generated Email</h2>
+            <span class="badge" id="attemptBadge">Attempt #1</span>
+          </div>
+
+          <div class="email-preview" id="emailPreview">
+            <!-- Email content will be inserted here -->
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button class="btn btn-success" id="sendBtn">✉️ Send Email</button>
+            <button class="btn btn-warning" id="regenerateBtn">
+              🔄 Provide Feedback & Regenerate
+            </button>
+            <button class="btn btn-secondary" id="startOverBtn">
+              🔙 Start Over
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback Section (Hidden Initially) -->
+        <div class="card" id="feedbackSection" style="display: none">
+          <h2>💬 Provide Feedback</h2>
+          <form id="feedbackForm">
+            <div class="form-group">
+              <label for="feedback">What would you like to improve?</label>
+              <textarea
+                id="feedback"
+                name="feedback"
+                rows="3"
+                placeholder="e.g., Make it more formal, add technical details, shorter..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              ✅ Submit & Regenerate
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="cancelFeedbackBtn"
+            >
+              ❌ Cancel
+            </button>
+          </form>
+
+          <!-- Feedback History -->
+          <div
+            class="feedback-history"
+            id="feedbackHistory"
+            style="display: none"
+          >
+            <h3>📝 Previous Feedback:</h3>
+            <ul id="feedbackList"></ul>
+          </div>
+        </div>
+
+        <!-- Send Email Modal (Hidden Initially) -->
+        <div class="card" id="sendSection" style="display: none">
+          <h2>📬 Send Email</h2>
+          <form id="sendForm">
+            <div class="form-group">
+              <label for="recipientEmail">Recipient Email Address:</label>
+              <input
+                type="email"
+                id="recipientEmail"
+                name="recipientEmail"
+                placeholder="e.g., recipient@example.com"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-success">✉️ Send Now</button>
+            <button type="button" class="btn btn-secondary" id="cancelSendBtn">
+              ❌ Cancel
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Status/Loading Indicator -->
+      <div class="status" id="status" style="display: none">
+        <div class="spinner"></div>
+        <span id="statusText">Processing...</span>
+      </div>
+
+      <!-- Toast Notifications -->
+      <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
